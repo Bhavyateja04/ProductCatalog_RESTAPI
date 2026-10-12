@@ -1,69 +1,192 @@
-📦 Product Catalog REST API (Spring Boot + Docker) 📖 Overview
+# 📦 Product Catalog REST API
 
-This project is a production-style backend REST API for managing products and categories in an e-commerce system. It demonstrates modern backend engineering practices including layered architecture, validation, testing, and containerized deployment.
+**A production-style REST API built with Spring Boot, PostgreSQL, and Docker.**
 
-The API allows clients to create, retrieve, update, and delete categories and products, with pagination support and relational mapping.
+## 📖 Overview
 
-🚀 Features
+The **Product Catalog REST API** is a backend application for managing products and categories in an e-commerce system. It demonstrates modern backend development practices, including layered architecture, input validation, exception handling, automated testing, and containerized deployment.
 
-Category CRUD APIs
+The API supports complete CRUD operations for products and categories, pagination, sorting, and relational mapping between products and categories.
 
-Product CRUD APIs
+## 🚀 Features
 
-Many-to-One relationship (Product → Category)
+- **Category Management** – Create, retrieve, update, and delete categories.
+- **Product Management** – Perform CRUD operations on products.
+- **Entity Relationships** – Many-to-One relationship between products and categories.
+- **DTO-Based Mapping** – Separate request/response objects from database entities.
+- **Input Validation** – Validate incoming requests using Bean Validation.
+- **Global Exception Handling** – Handle application errors consistently.
+- **Pagination & Sorting** – Retrieve product data efficiently.
+- **Automatic Database Seeding** – Populate the database with sample data at startup.
+- **Automated Testing** – Unit and integration tests using JUnit and Mockito.
+- **Containerized Deployment** – Run the application and PostgreSQL using Docker Compose.
 
-DTO based request/response mapping
+## 🛠️ Tech Stack
 
-Input validation (Bean Validation)
+| Technology | Purpose |
+|---|---|
+| Java 17 | Programming language |
+| Spring Boot 3 | Backend application framework |
+| Spring Data JPA | Database access and persistence |
+| Hibernate | ORM implementation |
+| PostgreSQL | Production database |
+| H2 Database | Testing database |
+| JUnit & Mockito | Automated testing |
+| Maven | Dependency management and build |
+| Docker & Docker Compose | Containerization and deployment |
 
-Global exception handling
+## 📂 Project Architecture
 
-Pagination & sorting
+The application follows a layered architecture to separate responsibilities and improve maintainability.
 
-Automatic database seeding
+```text
+Client
+  │
+  ▼
+Controller Layer
+  │
+  ▼
+Service Layer
+  │
+  ▼
+Repository Layer
+  │
+  ▼
+PostgreSQL Database
+```
 
-Unit & integration tests
+**Layer responsibilities:**
 
-Dockerized deployment with PostgreSQL
+- **Controller:** Handles HTTP requests and responses.
+- **Service:** Contains business logic.
+- **Repository:** Manages database operations using Spring Data JPA.
+- **Entity:** Represents database tables and relationships.
+- **DTO:** Defines the API request and response structures.
+- **Exception Handler:** Provides consistent error responses.
 
-🛠 Tech Stack
+## ⚙️ Getting Started
 
-Java 17
+### Prerequisites
 
-Spring Boot 3
+Ensure the following tools are installed:
 
-Spring Data JPA / Hibernate
+- Java 17 or later
+- Docker and Docker Compose
+- Git
 
-PostgreSQL
+### 1. Clone the Repository
 
-H2 (testing)
+```bash
+git clone <repository-url>
+cd productcatalog
+```
 
-JUnit & Mockito
+Replace `<repository-url>` with your actual Git repository URL.
 
-Docker & Docker Compose
+### 2. Start the Application
 
-▶️ Running the Application 1️⃣ Clone repository git clone cd productcatalog
+Build and run the application using Docker Compose:
 
-2️⃣ Start using Docker docker compose up --build
+```bash
+docker compose up --build
+```
 
-Application runs at:
+The API will be available at:
 
-http://localhost:8080
+**Base URL:** `http://localhost:8080`
 
-📡 API Endpoints Categories Method Endpoint Description POST /api/categories Create category GET /api/categories Get all categories GET /api/categories/{id} Get category by id PUT /api/categories/{id} Update category DELETE /api/categories/{id} Delete category Products Method Endpoint Description POST /api/products Create product GET /api/products?page=0&size=5 Get paginated products GET /api/products/{id} Get product by id PUT /api/products/{id} Update product DELETE /api/products/{id} Delete product 🧪 Running Tests ./mvnw test
+To stop the application, run:
 
-🐳 Database
+```bash
+docker compose down
+```
 
-On startup the database is automatically seeded with sample data:
+## 📡 API Endpoints
 
-2 Categories
+### Category APIs
 
-5 Products
+Base path: `/api/categories`
 
-📌 Notes
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/categories` | Create a category |
+| `GET` | `/api/categories` | Retrieve all categories |
+| `GET` | `/api/categories/{id}` | Retrieve a category by ID |
+| `PUT` | `/api/categories/{id}` | Update a category |
+| `DELETE` | `/api/categories/{id}` | Delete a category |
 
-This project follows clean architecture principles:
+### Product APIs
 
-Controller → Service → Repository → Database
+Base path: `/api/products`
 
-Entities are never exposed directly; DTOs are used for safe API contracts.
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/products` | Create a product |
+| `GET` | `/api/products?page=0&size=5` | Retrieve paginated products |
+| `GET` | `/api/products/{id}` | Retrieve a product by ID |
+| `PUT` | `/api/products/{id}` | Update a product |
+| `DELETE` | `/api/products/{id}` | Delete a product |
+
+**Example pagination request:**
+
+```http
+GET http://localhost:8080/api/products?page=0&size=5
+```
+
+The API supports pagination, with optional sorting where implemented.
+
+## 🧪 Running Tests
+
+Run the automated test suite using the Maven Wrapper:
+
+```bash
+./mvnw test
+```
+
+On Windows Command Prompt or PowerShell, use:
+
+```bash
+mvnw.cmd test
+```
+
+The project uses JUnit and Mockito for testing, with H2 available for test database configuration.
+
+## 🐳 Database Configuration
+
+The application uses **PostgreSQL** as its primary database and **H2** for testing.
+
+On startup, the database is automatically seeded with sample data:
+
+- **2 categories**
+- **5 products**
+
+Docker Compose manages the application and database containers.
+
+## 🏗️ Design Principles
+
+The project follows backend engineering best practices:
+
+- Separation of concerns through layered architecture.
+- DTOs to prevent direct exposure of persistence entities.
+- Bean Validation for request validation.
+- Centralized exception handling.
+- Relational data modeling using JPA.
+- Automated tests to improve reliability.
+- Containerized deployment for consistent environments.
+
+## 🎯 Project Objective
+
+This project demonstrates practical knowledge of **Java, Spring Boot, REST API development, relational databases, testing, and Docker**. It serves as a foundation for building scalable and maintainable backend services for e-commerce applications.
+
+## 👨‍💻 Future Enhancements
+
+- API documentation using Swagger/OpenAPI.
+- Authentication and authorization using Spring Security.
+- Search and filtering for products.
+- Database migrations using Flyway or Liquibase.
+- CI/CD pipeline integration.
+- Production-ready logging and monitoring.
+
+---
+
+**Built with Java, Spring Boot, PostgreSQL, and Docker.**
